@@ -19,6 +19,12 @@
 - `<C-w><C-f>` open file in a new split in previous tab
 - `<C-w>gf`    open file in a new tab
 
+## Macros
+- `Qa`         start recording into register a (plain `q` won't start one)
+- `q` / `Q`    stop recording
+- `@a`         replay register a
+- `@@`         replay last macro
+
 ## Misc
 - `<leader>sk` search all keymaps
 - `<leader>gm` commit message for current line

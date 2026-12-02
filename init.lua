@@ -197,6 +197,16 @@ vim.diagnostic.config {
 
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
+-- Macro recording lives on `Q`, so a stray `q` (muscle memory from Neogit and
+-- other plugin windows, where `q` closes) no longer starts recording. Plain `q`
+-- still stops a recording in progress. Replay the last macro with `@@`, which is
+-- what the built-in `Q` used to do. Buffer-local `q` maps in plugin windows win
+-- over this global one, so `q` still closes them.
+vim.keymap.set('n', 'Q', 'q', { desc = 'Record macro' })
+vim.keymap.set('n', 'q', function()
+  return vim.fn.reg_recording() ~= '' and 'q' or ''
+end, { expr = true, desc = 'Stop macro recording (no-op otherwise)' })
+
 -- Neo-tree file [E]xplorer keymaps, all nested under <leader>e so which-key
 -- groups them together (see the which-key `spec` below for the group label).
 --  See `:help neo-tree`. Note: `\` already reveals the tree (see neo-tree.lua).
