@@ -14,6 +14,11 @@
 - `gc`         toggle comment on visual selection
 - `gcip`       toggle comment on paragraph
 
+## Diffview (open file from diff)
+- `gf`         open file in last accessed window of previous tab
+- `<C-w><C-f>` open file in a new split in previous tab
+- `<C-w>gf`    open file in a new tab
+
 ## Misc
 - `<leader>sk` search all keymaps
 - `<leader>gm` commit message for current line
